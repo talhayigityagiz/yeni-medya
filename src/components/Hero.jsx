@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { siteData } from '../data/content';
-import { Play, Sparkles, ArrowRight, CheckCircle2, TrendingUp, Award, Users } from 'lucide-react';
+import { Play, Sparkles, ArrowRight, CheckCircle2, FileSignature } from 'lucide-react';
 import ShowreelModal from './ShowreelModal';
+import ContractModal from './ContractModal';
 
 export default function Hero() {
   const [modalOpen, setModalOpen] = useState(false);
+  const [contractOpen, setContractOpen] = useState(false);
 
   return (
     <section id="hero" className="relative min-h-screen pt-32 pb-20 flex flex-col justify-center overflow-hidden">
@@ -24,17 +26,6 @@ export default function Hero() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="text-center max-w-4xl mx-auto">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900/80 border border-slate-700/60 backdrop-blur-md mb-8 shadow-xl shadow-brand-500/5 hover:border-brand-500/50 transition-colors">
-            <span className="flex h-2 w-2 relative">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-            </span>
-            <span className="text-xs font-semibold tracking-wide text-slate-300">
-              {siteData.hero.badge}
-            </span>
-          </div>
-
           {/* Main Headline */}
           <h1 className="font-display font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white leading-[1.1] mb-6">
             {siteData.hero.titleStart}{' '}
@@ -51,17 +42,18 @@ export default function Hero() {
 
           {/* CTA Button Group */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5 mb-16">
-            <a
-              href="#contact"
-              className="w-full sm:w-auto px-8 py-4 rounded-full font-bold text-base bg-gradient-to-r from-brand-600 via-accent-purple to-accent-pink text-white shadow-xl shadow-brand-500/25 hover:shadow-brand-500/40 hover:scale-105 active:scale-95 transition-all duration-200 flex items-center justify-center gap-2 group"
+            <button
+              onClick={() => setContractOpen(true)}
+              className="w-full sm:w-auto px-8 py-4 rounded-full font-bold text-base bg-gradient-to-r from-brand-600 via-accent-purple to-accent-pink text-white shadow-xl shadow-brand-500/25 hover:shadow-brand-500/40 hover:scale-105 active:scale-95 transition-all duration-200 flex items-center justify-center gap-2 group cursor-pointer"
             >
-              <span>{siteData.hero.ctaPrimary}</span>
+              <FileSignature className="w-5 h-5 text-amber-300" />
+              <span>Hemen Sözleşmeyi İmzalayın</span>
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </a>
+            </button>
 
             <button
               onClick={() => setModalOpen(true)}
-              className="w-full sm:w-auto px-7 py-4 rounded-full font-bold text-base bg-slate-900/90 hover:bg-slate-800 text-slate-200 border border-slate-700/80 hover:border-slate-600 transition-all duration-200 flex items-center justify-center gap-3 group shadow-lg"
+              className="w-full sm:w-auto px-7 py-4 rounded-full font-bold text-base bg-slate-900/90 hover:bg-slate-800 text-slate-200 border border-slate-700/80 hover:border-slate-600 transition-all duration-200 flex items-center justify-center gap-3 group shadow-lg cursor-pointer"
             >
               <div className="w-8 h-8 rounded-full bg-brand-500/20 text-brand-400 flex items-center justify-center group-hover:scale-110 group-hover:bg-brand-500 group-hover:text-white transition-all">
                 <Play className="w-4 h-4 fill-current ml-0.5" />
@@ -108,6 +100,9 @@ export default function Hero() {
 
       {/* Showreel Video Modal */}
       <ShowreelModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
+
+      {/* Contract Modal */}
+      <ContractModal isOpen={contractOpen} onClose={() => setContractOpen(false)} />
     </section>
   );
 }
