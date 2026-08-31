@@ -166,7 +166,7 @@ export default function Footer() {
         {/* Bottom Copyright & Back to Top */}
         <div className="pt-8 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <div>
-            © {new Date().getFullYear()} {siteData.brand.name}. Tüm hakları saklıdır. Netlify üzerinde %100 ücretsiz barındırılmaktadır.
+            © {new Date().getFullYear()} {siteData.brand.name}. Tüm hakları saklıdır. Bu site Doruk Ataş Tarafından yapılmıştır.
           </div>
           <button
             onClick={scrollToTop}
